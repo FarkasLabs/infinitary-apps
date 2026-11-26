@@ -102,9 +102,7 @@ struct CardMediaZoom: Equatable {
     /// The zoom in keeps the scroll view's own animation, since WebKit puts the page's scale back over a zoom set in code
     /// until the page has heard one (`CardDiagramZoomTests`), and fitted is the page's own scale, so putting it back changes nothing.
     @MainActor static func fit(_ scroll: UIScrollView) {
-        UIView.animate(withDuration: 0.3, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseInOut]) {
-            scroll.setZoomScale(scroll.minimumZoomScale, animated: false)
-        }
+        scroll.setZoomScale(scroll.minimumZoomScale, animated: true)
     }
 }
 
